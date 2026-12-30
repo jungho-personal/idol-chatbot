@@ -347,10 +347,10 @@ idol-chatbot/
 
 마친 항목은 `[ ]` 안에 알파벳 `v`를 적어 `[v]`로 바꿉니다.
 
-- [ ] 테스트 설계가 `docs/test-plan.md` 에 있고, 표의 항목마다 테스트가 있습니다
+- [v] 테스트 설계가 `docs/test-plan.md` 에 있고, 표의 항목마다 테스트가 있습니다
 - [ ] 1~3단계의 기술적 의사결정과 틀린 코드를 찾은 결과를 내 말로 적었습니다
-- [ ] 테스트가 API 키와 Codex 없이 통과하고, `idol.db` 를 만들지 않습니다
-- [ ] PR 의 검사가 통과했고, 실패한 화면과 통과한 화면의 캡처가 `outputs/` 에 있습니다
-- [ ] `.env`, `idol.db`, `photos/` 를 GitHub 저장소에 올리지 않았습니다
+- [v] 테스트가 API 키와 Codex 없이 통과하고, `idol.db` 를 만들지 않습니다
+- [v] PR 의 검사가 통과했고, 실패한 화면과 통과한 화면의 캡처가 `outputs/` 에 있습니다
+- [v] `.env`, `idol.db`, `photos/` 를 GitHub 저장소에 올리지 않았습니다
 
 PR 을 병합한 뒤 내 `idol-chatbot` 저장소의 주소(예: `https://github.com/사용자이름/idol-chatbot`)를 플로우업 22차 과제에 제출합니다.
