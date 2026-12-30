@@ -329,9 +329,14 @@ idol-chatbot/
 <br>　-> 저장소 권한은 읽기만 주고, 테스트가 멈춰도 오래 기다리지 않도록 10분 제한을 두었다.
 <br>　-> paths를 넣으면 README만 고친 PR에서 필수 검사가 실행되지 않아 병합할 수 없으므로 넣지 않았다.
 <br>　-> 이전 실행을 취소하는 concurrency는 혼자 쓰는 저장소라 효과가 작아 뺐다.
-- PR 주소:
+- PR 주소: https://github.com/jungho-personal/idol-chatbot/pull/1
 - 실패한 step 과 로그에서 찾은 줄:
+<br>　-> 테스트 step에서 실패했고, 린트, 포맷, 타입 검사는 통과했다.
+<br>　-> FAILED tests/test_chats.py::test_없는_아이돌이면_404[/idols/99/chats] - assert 400 == 404
+<br>　-> 실시간 API의 같은 테스트도 실패해 2 failed, 13 passed로 끝났고, PR의 병합이 막혔다.
 - 고친 방법:
+<br>　-> app/api/chats.py의 get_idol에서 400으로 바꾼 상태 코드를 404로 되돌렸다.
+<br>　-> 내 컴퓨터에서 uv run pytest로 15개가 통과하는지 확인한 뒤 push했고, PR의 검사도 통과했다.
 
 ### 심화에서 한 것
 - 고른 심화:
