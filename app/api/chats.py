@@ -23,7 +23,7 @@ def get_idol(idol_number: int, user: UserDep, connection: ConnectionDep) -> dict
     """로그인을 확인한 뒤 주소의 아이돌을 찾습니다. 없으면 404 로 답합니다."""
     idol = idol_service.read_idol(connection, idol_number)
     if idol is None:
-        raise HTTPException(status_code=404, detail=f"{idol_number}번 아이돌을 찾을 수 없습니다.")
+        raise HTTPException(status_code=400, detail=f"{idol_number}번 아이돌을 찾을 수 없습니다.")
     return idol
 
 
