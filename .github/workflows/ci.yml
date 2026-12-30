@@ -1,0 +1,38 @@
+name: CI
+
+# PR 을 열거나 PR 에 새 commit 을 올릴 때, main 에 push 할 때 실행합니다
+# paths 를 적지 않아 README.md 만 고친 PR 에서도 실행합니다
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# 저장소를 읽기만 합니다
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v7.0.1
+
+      - name: uv 설치
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: 패키지 설치
+        run: uv sync --locked
+
+      - name: 린트
+        run: uv run ruff check
+
+      - name: 포맷
+        run: uv run ruff format --check
+
+      - name: 타입 검사
+        run: uv run mypy app
+
+      - name: 테스트
+        run: uv run pytest -v
